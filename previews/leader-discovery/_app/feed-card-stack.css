@@ -1,0 +1,123 @@
+.personal-feed-page .feed-day-viewport {
+  overflow-anchor: none;
+}
+
+.personal-feed-page .daily-batch {
+  --feed-stack-top: 88px;
+  --feed-stack-edge: 16px;
+  scroll-margin-top: var(--feed-stack-top);
+  isolation: isolate;
+}
+
+.personal-feed-page .daily-batch.feed-stack-ready {
+  padding-bottom: var(--feed-stack-tail, 0px);
+}
+
+.personal-feed-page .feed-stack-card {
+  position: relative;
+  translate: 0 var(--feed-stack-shift, 0px);
+  z-index: calc(1 + var(--feed-stack-row));
+  scale: var(--feed-stack-scale, 1);
+  transform-origin: center top;
+  clip-path: var(--feed-stack-clip, none);
+}
+
+.personal-feed-page .feed-stack-card:has(:focus-visible) {
+  z-index: 30;
+  clip-path: none;
+}
+
+.personal-feed-page #personal-feed .feed-editorial-transition {
+  display: none;
+}
+
+.personal-feed-page .feed-editorial-ending {
+  padding-block: 24px 16px;
+}
+
+@media (max-width: 760px) {
+  .personal-feed-page .daily-batch {
+    --feed-stack-top: max(12px, env(safe-area-inset-top));
+  }
+
+  .personal-feed-page .feed-stack-deck {
+    display: flex;
+    flex-direction: column;
+    gap: inherit;
+  }
+
+  .personal-feed-page .feed-with-feature-limit > .feed-stack-deck > .feed-last-extra {
+    display: none !important;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .personal-feed-page .feed-stack-deck > .feed-stack-card {
+      position: sticky;
+      top: calc(var(--feed-stack-top) + var(--feed-stack-edge) * var(--feed-stack-row));
+      translate: none;
+    }
+  }
+
+  body.home-v3.personal-feed-page #personal-feed :is(.v3-recommendation, .feed-podcast-card) {
+    min-height: 0;
+    max-height: 70svh;
+    overflow-y: auto;
+  }
+
+  body.home-v3.personal-feed-page #personal-feed .v3-recommendation {
+    gap: clamp(8px, 1.6svh, 16px);
+    padding-block: clamp(12px, 2svh, 20px);
+  }
+
+  body.home-v3.personal-feed-page #personal-feed .feed-unified-card .editor-feature-copy > p {
+    -webkit-line-clamp: 2;
+    max-height: 48px;
+  }
+
+  .personal-feed-page #personal-feed .feed-podcast-card {
+    gap: clamp(8px, 1.6svh, 16px);
+  }
+
+  body.home-v3.personal-feed-page #personal-feed :is(.feed-podcast-intro, .feed-podcast-reason p) {
+    -webkit-line-clamp: 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .personal-feed-page .daily-batch.feed-stack-ready {
+    padding-bottom: 0;
+  }
+
+  .personal-feed-page .feed-stack-card {
+    translate: none;
+    z-index: auto;
+    scale: none;
+    clip-path: none;
+  }
+}
+
+@media (max-width: 760px) and (max-height: 720px) {
+  body.home-v3.personal-feed-page #personal-feed .v3-recommendation .editor-feature-copy {
+    gap: 6px;
+  }
+
+  body.home-v3.personal-feed-page #personal-feed .editor-feature-copy > h2 {
+    font-size: 20px;
+    line-height: 28px;
+  }
+
+  body.home-v3.personal-feed-page #personal-feed .editor-resource-top .v3-cover-link,
+  body.home-v3.personal-feed-page #personal-feed .v3-recommendation-article .v3-recommendation-image {
+    width: 64px;
+    height: 96px;
+  }
+
+  body.home-v3.personal-feed-page #personal-feed .v3-recommendation .v3-reason {
+    padding-block: 6px;
+  }
+
+  body.home-v3.personal-feed-page #personal-feed .v3-recommendation [data-v3-field="why"] {
+    -webkit-line-clamp: 1;
+    max-height: 20px;
+  }
+}
