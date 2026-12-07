@@ -1,43 +1,20 @@
-.personal-feed-page .feed-day-viewport {
-  overflow-anchor: none;
-}
-
-.personal-feed-page .daily-batch {
-  --feed-stack-top: 88px;
-  --feed-stack-edge: 16px;
-  scroll-margin-top: var(--feed-stack-top);
-  isolation: isolate;
-}
-
-.personal-feed-page .daily-batch.feed-stack-ready {
-  padding-bottom: var(--feed-stack-tail, 0px);
-}
-
-.personal-feed-page .feed-stack-card {
-  position: relative;
-  translate: 0 var(--feed-stack-shift, 0px);
-  z-index: calc(1 + var(--feed-stack-row));
-  scale: var(--feed-stack-scale, 1);
-  transform-origin: center top;
-  clip-path: var(--feed-stack-clip, none);
-}
-
-.personal-feed-page .feed-stack-card:has(:focus-visible) {
-  z-index: 30;
-  clip-path: none;
-}
-
-.personal-feed-page #personal-feed .feed-editorial-transition {
-  display: none;
-}
-
-.personal-feed-page .feed-editorial-ending {
-  padding-block: 24px 16px;
-}
-
 @media (max-width: 760px) {
+  .personal-feed-page .feed-day-viewport {
+    overflow-anchor: none;
+  }
+
   .personal-feed-page .daily-batch {
     --feed-stack-top: max(12px, env(safe-area-inset-top));
+    --feed-stack-edge: 16px;
+    isolation: isolate;
+  }
+
+  .personal-feed-page #personal-feed .feed-editorial-transition {
+    display: none;
+  }
+
+  .personal-feed-page .feed-editorial-ending {
+    padding-block: 24px 16px;
   }
 
   .personal-feed-page .feed-stack-deck {
@@ -54,7 +31,15 @@
     .personal-feed-page .feed-stack-deck > .feed-stack-card {
       position: sticky;
       top: calc(var(--feed-stack-top) + var(--feed-stack-edge) * var(--feed-stack-row));
-      translate: none;
+      z-index: calc(1 + var(--feed-stack-row));
+      scale: var(--feed-stack-scale, 1);
+      transform-origin: center top;
+      clip-path: var(--feed-stack-clip, none);
+    }
+
+    .personal-feed-page .feed-stack-card:has(:focus-visible) {
+      z-index: 30;
+      clip-path: none;
     }
   }
 
@@ -80,19 +65,6 @@
 
   body.home-v3.personal-feed-page #personal-feed :is(.feed-podcast-intro, .feed-podcast-reason p) {
     -webkit-line-clamp: 2;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .personal-feed-page .daily-batch.feed-stack-ready {
-    padding-bottom: 0;
-  }
-
-  .personal-feed-page .feed-stack-card {
-    translate: none;
-    z-index: auto;
-    scale: none;
-    clip-path: none;
   }
 }
 
