@@ -1,13 +1,13 @@
 /* People-first discovery, extending the established white/grey V3 visual language. */
-.discovery-home{background:#f5f7fa;color:#131921;font-family:Figtree,"PingFang SC","Microsoft YaHei",sans-serif}
+.discovery-home{background:#f5f7fa;color:#131921;font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
 .discovery-main{display:block;width:100%;max-width:none;margin:0;padding:0 0 72px}.discovery-main *{box-sizing:border-box}.discovery-main button,.discovery-main input{font-family:inherit}
 .discovery-sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.discovery-hero{width:100%;min-width:0;padding:132px 24px 56px;background:#fff;border-radius:0 0 40px 40px}
+.discovery-hero{width:100%;min-width:0;padding:132px 24px 56px;background:linear-gradient(160deg,#fff 10%,#eaf0f8 100%);border-radius:0 0 40px 40px}
 .discovery-hero-copy{max-width:880px;margin:0 auto;text-align:center}.discovery-hero .eyebrow{font-size:11px;line-height:16px;letter-spacing:.08em;color:#909399}
 .discovery-avatar-wall{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:16px;max-width:720px;margin:28px auto 32px}
-.discovery-avatar-wall button{display:block;flex:none;width:80px;height:80px;padding:0;border:4px solid #fff;border-radius:50%;background:#f5f7fa;box-shadow:0 2px 6px #0000001a;cursor:pointer}
-.discovery-avatar-wall button img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
-.discovery-hero h1{font-size:48px;line-height:60px;font-weight:600;margin:0 0 16px;letter-spacing:0;color:#131921}
+.discovery-avatar-wall a{display:block;flex:none;width:80px;height:80px;padding:0;border:4px solid #fff;border-radius:50%;background:#f5f7fa;box-shadow:0 2px 6px #0000001a;cursor:pointer}
+.discovery-avatar-wall a img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
+.discovery-hero h1{font-size:clamp(2.1rem,5.4vw,4.25rem);line-height:1.12;font-weight:650;margin:0 0 16px;letter-spacing:-.045em;color:#131921}
 .discovery-hero-copy>p>span{display:inline-block;white-space:nowrap}
 .discovery-hero-copy>p{font-size:16px;line-height:28px;color:#606266;margin:0}
 .discovery-content{width:100%;max-width:1360px;min-width:0;margin:0 auto;padding:48px 32px 0;scroll-margin-top:104px}
@@ -16,33 +16,34 @@
 .discovery-interests button{flex:none;min-height:44px;padding:10px 20px;border:1px solid #e4e7ed;border-radius:100px;background:#fff;font-size:13px;line-height:22px;color:#606266;cursor:pointer;white-space:nowrap}
 .discovery-interests button[aria-pressed=true]{background:#131921;color:#fff;border-color:#131921}
 .discovery-people-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
-.discovery-person-card{display:flex;flex-direction:column;align-items:center;min-width:0;width:100%;padding:32px 24px 24px;border:0;border-radius:24px;background:#fff;color:#131921;text-align:center;box-shadow:0 2px 6px #0000001a;cursor:pointer}
+.discovery-person-card{display:flex;flex-direction:column;align-items:center;min-width:0;width:100%;padding:32px 24px 24px;border:0;border-radius:24px;background:#fff;color:#131921;text-align:center;box-shadow:0 1px 2px #13192109,0 8px 24px #13192108;cursor:pointer}
 .discovery-person-avatar{display:block;flex:none;width:112px;height:112px;border-radius:50%;object-fit:cover;margin-bottom:24px;background:#f5f7fa}
 .discovery-person-name{font-size:24px;line-height:32px;font-weight:600;margin-bottom:8px}
-.discovery-person-role{font-size:12px;line-height:20px;color:#909399;margin-bottom:16px}
+.discovery-person-role{font-size:12px;line-height:20px;color:#606a78;margin-bottom:16px}
 .discovery-person-intro{display:block;font-size:14px;line-height:24px;color:#606266;margin-bottom:24px;width:100%;overflow-wrap:break-word}
 .discovery-person-action{display:inline-flex;align-items:center;justify-content:center;gap:12px;margin-top:auto;font-size:13px;line-height:24px;color:#131921}
 .discovery-person-action i{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border:1px solid #e4e7ed;border-radius:50%;font-size:18px;font-weight:400;line-height:1}
 .discovery-empty{background:#fff;border-radius:24px;padding:64px 24px;text-align:center}.discovery-empty[hidden],.discovery-people-grid[hidden]{display:none}.discovery-empty h3{font-size:24px;line-height:32px;margin:0 0 12px}.discovery-empty p{font-size:14px;line-height:24px;color:#606266;margin:0 0 24px}.discovery-empty button{min-height:44px;border:0;border-radius:100px;background:#131921;color:#fff;padding:12px 20px;font-size:14px}
-.discovery-person-dialog{width:calc(100% - 32px);max-width:560px;max-height:calc(100dvh - 32px);overflow:auto;margin:auto;padding:28px;border:0;border-radius:24px;background:#fff;color:#131921;box-shadow:0 12px 42px #2226321f}
-.discovery-person-dialog::backdrop{background:#13192166;backdrop-filter:blur(4px)}
-.discovery-person-dialog .dialog-close{position:static;display:block;min-width:44px;min-height:44px;margin-left:auto;padding:8px 12px;border:0;border-radius:100px;background:#f5f7fa;color:#606266;font-size:13px}
+.discovery-main:has(.discovery-sample-profile){padding:112px clamp(16px,4vw,32px) 96px}.discovery-main .discovery-sample-profile{max-width:960px;margin:0 auto 24px;background:#fff;border-radius:28px;padding:clamp(24px,5vw,56px)}
+.discovery-person-card{text-decoration:none}
 .discovery-person-detail{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;padding:8px 12px 20px}
-.discovery-person-detail>img{display:block;width:112px;height:112px;object-fit:cover;border-radius:50%;margin-bottom:12px}.discovery-person-detail .eyebrow{font-size:11px;line-height:16px;color:#909399}.discovery-person-detail h2{font-size:30px;line-height:40px;font-weight:600;margin:0}.discovery-person-detail p{margin:0}.discovery-person-detail-role{font-size:13px;line-height:24px;color:#909399}.discovery-person-detail-intro{font-size:18px;line-height:30px;color:#131921;margin-top:8px!important}.discovery-person-bio{font-size:14px;line-height:24px;color:#606266;margin-top:8px!important;white-space:pre-line;overflow-wrap:break-word}.discovery-person-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:8px}.discovery-person-tags span{font-size:12px;line-height:20px;padding:4px 10px;background:#f5f7fa;border-radius:100px;color:#606266}.discovery-person-detail .button{margin-top:12px;padding:13px 24px;border-radius:100px;font-size:14px;line-height:20px;gap:24px}
-.discovery-main button:focus-visible,.discovery-person-dialog a:focus-visible,.discovery-person-dialog button:focus-visible{outline:2px solid #131921;outline-offset:4px}
-.discovery-avatar-wall button,.discovery-person-card{transition:box-shadow 180ms ease-out,transform 180ms ease-out}
-@media(hover:hover){.discovery-avatar-wall button:hover{transform:translateY(-3px)}.discovery-person-card:hover{box-shadow:0 6px 20px #13192112;transform:translateY(-3px)}}
+.discovery-person-detail>img{display:block;width:112px;height:112px;object-fit:cover;border-radius:50%;margin-bottom:12px}.discovery-person-detail .eyebrow{font-size:11px;line-height:16px;color:#909399}.discovery-person-detail h1{font-size:30px;line-height:40px;font-weight:600;margin:0}.discovery-person-detail p{margin:0}.discovery-person-detail-role{font-size:13px;line-height:24px;color:#909399}.discovery-person-detail-intro{font-size:18px;line-height:30px;color:#131921;margin-top:8px!important}.discovery-person-bio{font-size:14px;line-height:24px;color:#606266;margin-top:8px!important;white-space:pre-line;overflow-wrap:break-word}.discovery-person-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:8px}.discovery-person-tags span{font-size:12px;line-height:20px;padding:4px 10px;background:#f5f7fa;border-radius:100px;color:#606266}.discovery-person-detail .button{margin-top:12px;padding:13px 24px;border-radius:100px;font-size:14px;line-height:20px;gap:24px}
+.discovery-main :is(a,button):focus-visible{outline:2px solid #131921;outline-offset:4px}
+.discovery-avatar-wall a,.discovery-person-card,.discovery-start,.discovery-interests button{
+ transition:box-shadow 200ms ease-out,transform 220ms cubic-bezier(.2,.8,.2,1),background-color 160ms ease-out;
+}
+.discovery-main :is(.discovery-avatar-wall a,.discovery-person-card,.discovery-start,.discovery-interests button):active{transform:scale(.97);transition-duration:80ms}
+@media(hover:hover){.discovery-avatar-wall a:hover{transform:translateY(-3px)}.discovery-person-card:hover{box-shadow:0 6px 20px #13192112;transform:translateY(-3px)}}
 @media(min-width:761px) and (max-width:1100px){.discovery-people-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.discovery-person-card{padding:28px 20px 24px}}
 @media(max-width:760px){
- .discovery-main{padding-bottom:24px}.discovery-hero{padding:24px 20px 32px;border-radius:0 0 24px 24px}.discovery-avatar-wall{max-width:350px;gap:12px;margin:20px auto 28px}.discovery-avatar-wall button{width:64px;height:64px;border-width:3px}
+ .discovery-main:has(.discovery-sample-profile){padding-top:20px}.discovery-main{padding-bottom:24px}.discovery-hero{padding:24px 20px 32px;border-radius:0 0 24px 24px}.discovery-avatar-wall{max-width:350px;gap:12px;margin:20px auto 28px}.discovery-avatar-wall a{width:64px;height:64px;border-width:3px}
  .discovery-hero h1{font-size:34px;line-height:44px;margin-bottom:16px}.discovery-hero-copy>p{font-size:14px;line-height:24px;max-width:310px;margin:auto}
  .discovery-content{padding:32px 16px 0;scroll-margin-top:20px}.discovery-section-heading{gap:12px;align-items:center;margin-bottom:20px}.discovery-section-heading h2{font-size:26px;line-height:36px;margin-top:6px}.discovery-section-heading>p{flex:none;font-size:11px;line-height:20px;align-self:flex-end;margin-bottom:4px}
  .discovery-interests{gap:8px;margin-right:-16px;padding-right:16px;margin-bottom:20px}.discovery-interests button{font-size:12px;padding:10px 16px}
  .discovery-people-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.discovery-person-card{padding:24px 16px 20px;border-radius:20px}.discovery-person-avatar{width:80px;height:80px;margin-bottom:20px}.discovery-person-name{font-size:20px;line-height:28px;margin-bottom:6px}.discovery-person-role{font-size:11px;line-height:18px;margin-bottom:12px}.discovery-person-intro{font-size:13px;line-height:22px;margin-bottom:20px}.discovery-person-action{font-size:12px;line-height:20px;gap:8px}.discovery-person-action i{width:28px;height:28px;font-size:16px}
- .discovery-person-dialog{padding:16px}.discovery-person-detail{padding:8px 8px 20px}
 }
-@media(max-width:360px){.discovery-avatar-wall button{width:56px;height:56px}.discovery-hero h1{font-size:32px;line-height:42px}.discovery-person-card{padding:20px 12px 16px}.discovery-person-avatar{width:72px;height:72px}}
-@media(prefers-reduced-motion:reduce){.discovery-avatar-wall button,.discovery-person-card{transition:none!important;transform:none!important}}
+@media(max-width:360px){.discovery-avatar-wall a{width:56px;height:56px}.discovery-hero h1{font-size:32px;line-height:42px}.discovery-person-card{padding:20px 12px 16px}.discovery-person-avatar{width:72px;height:72px}}
+@media(prefers-reduced-motion:reduce){.discovery-main :is(.discovery-avatar-wall a,.discovery-person-card,.discovery-start,.discovery-interests button){transition:none;transform:none!important}}
 
 .discovery-start{display:flex;align-items:center;justify-content:center;width:100%;max-width:560px;min-height:60px;margin:28px auto 0;padding:16px 24px;border-radius:100px;background:#131921;color:#fff;font-size:16px;font-weight:600;line-height:28px;text-decoration:none}
 .discovery-start:focus-visible{outline:2px solid #131921;outline-offset:4px}

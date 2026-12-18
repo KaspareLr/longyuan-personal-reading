@@ -1,0 +1,127 @@
+.oc-lecturer-profile .oc-profile-first {
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  max-width: 960px;
+  margin-inline: auto;
+  font-family: system-ui, "PingFang SC", sans-serif;
+}
+
+.oc-lecturer-profile .oc-profile-primary {
+  grid-column: 1;
+  gap: clamp(24px, 5vw, 64px);
+}
+
+.oc-lecturer-profile .oc-profile-identity h1 {
+  font: 650 clamp(2.35rem, 5vw, 4.25rem)/1.1 system-ui, "PingFang SC", sans-serif;
+  letter-spacing: -.045em;
+}
+
+.oc-lecturer-profile .oc-profile-portrait {
+  border-radius: 28px;
+  filter: none;
+  box-shadow: 0 1px 2px #13192110, 0 12px 32px #13192112;
+}
+
+.oc-lecturer-profile .oc-profile-portrait img { border-radius: 19px; }
+.oc-lecturer-profile .oc-profile-actions :is(a, button):active { transform: scale(.96); }
+
+.lecturer-sections {
+  width: 100%;
+  max-width: 960px;
+  margin: clamp(28px, 5vw, 60px) auto 48px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  color: #131921;
+  font-family: system-ui, "PingFang SC", sans-serif;
+}
+
+.lecturer-section {
+  min-width: 0;
+  padding: clamp(18px, 3vw, 28px);
+  border-radius: 24px;
+  background: #fff;
+  text-align: left;
+}
+
+.lecturer-section h2 { margin: 0 0 16px; font-size: clamp(1.12rem, 2.5vw, 1.4rem); line-height: 1.25; letter-spacing: -.025em; }
+
+.lecturer-club-card, .lecturer-shared-card {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 16px;
+  gap: 16px;
+  border-radius: 16px;
+  background: #f2f5f9;
+  color: #131921;
+  text-decoration: none;
+  transition: background-color 160ms ease-out, transform 200ms cubic-bezier(.2,.8,.2,1);
+}
+
+.lecturer-sections :is(.lecturer-club-card, .lecturer-shared-card):active { transform: scale(.98); transition-duration: 80ms; }
+.lecturer-sections a:focus-visible { outline: 2px solid #304869; outline-offset: 3px; }
+.lecturer-shared-card + .lecturer-shared-card { margin-top: 10px; }
+
+.lecturer-shared-card img {
+  width: 64px;
+  height: 82px;
+  flex: none;
+  object-fit: contain;
+}
+
+.lecturer-sections a > div { min-width: 0; }
+.lecturer-sections a h3 { margin: 4px 0; color: #131921; font-size: 1rem; line-height: 1.45; }
+.lecturer-sections a p { margin: 0; color: #4b5565; font-size: .875rem; line-height: 1.55; }
+.lecturer-sections a span { font-size: .75rem; color: #526277; }
+
+.lecturer-shared-card :is(h3,p) {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+@media (hover:hover) {
+  .lecturer-sections a:hover { background: #e8eef6; }
+}
+
+@media (max-width: 640px) {
+  .lecturer-sections { gap: 12px; }
+  .oc-lecturer-profile .oc-profile-identity { gap: 20px; }
+  .oc-lecturer-profile .oc-profile-portrait { width: min(100%, 360px); margin-inline: auto; }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .lecturer-sections a { transition: background-color 100ms ease-out; }
+  .lecturer-sections a:active, .oc-lecturer-profile .oc-profile-actions :is(a,button):active { transform: none; }
+}
+
+.lecturer-sections {
+  align-items: start;
+  gap: clamp(12px, 2vw, 22px);
+}
+.lecturer-section h2 { margin-bottom: 14px; }
+.lecturer-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.lecturer-list li { min-width: 0; }
+.lecturer-club-card, .lecturer-shared-card { min-height: 48px; touch-action: manipulation; }
+.lecturer-list a > div { flex: 1; }
+.lecturer-row-arrow { flex: none; color: #526277; font-size: 18px; }
+.lecturer-share-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.lecturer-share-meta time { font-size: .75rem; color: #526277; }
+.lecturer-shared-card .lecturer-share-destination {
+  margin-top: 7px;
+  color: #304869;
+  font-weight: 600;
+  -webkit-line-clamp: 1;
+}
+@media (max-width: 640px) {
+  .lecturer-shared-card { align-items: flex-start; gap: 11px; padding: 12px; }
+  .lecturer-shared-card img { width: 48px; height: 64px; }
+  .lecturer-row-arrow { align-self: center; }
+}
+@media (prefers-contrast: more) {
+  .lecturer-list a { border: 1px solid #526277; }
+  .lecturer-share-meta time { color: #131921; }
+}

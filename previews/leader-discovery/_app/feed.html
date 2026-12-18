@@ -8,9 +8,154 @@
 <link rel="stylesheet" href="shared-navigation.css?v=20261105-account-name"><link rel="stylesheet" href="book-opening.css?v=20261016"><script src="book-opening.js?v=20261105-daily-left"></script><link rel="stylesheet" href="shared-footer.css?v=20261016"><link rel="stylesheet" href="page-motion.css?v=20261016"><script src="page-motion.js?v=20261109-mobile-parent-return"></script><link rel="stylesheet" href="home-field-limits.css?v=20261104-inline-tags"><link rel="stylesheet" href="mobile-adaptation.css?v=20261106-spacing-theme"><link rel="stylesheet" href="mobile-navigation.css?v=20261105-nav-morph"><link rel="stylesheet" href="home-v3.css?v=20261109-mobile-book-shadow"><link rel="stylesheet" href="book-card-shared.css?v=20261104-1"><link rel="stylesheet" href="cover-ratios.css?v=20261104-1"><link rel="stylesheet" href="pages/assets/font_icon/iconfont.css"><link rel="stylesheet" href="local-icons.css?v=20261106-action-icons"><link rel="stylesheet" href="control-states.css?v=20261105-1"><link rel="stylesheet" href="navigation-progressive-blur.css?v=20261106-guide-layer"><link rel="stylesheet" href="product-shell.css"><link rel="stylesheet" href="personal.css"><link rel="stylesheet" href="feed-day-navigator.css"><link rel="stylesheet" href="mobile-reading-header.css"><link rel="stylesheet" href="feed-body-figma.css"><link rel="stylesheet" href="feed-all-cards.css"><link rel="stylesheet" href="account-flow.css"><link rel="stylesheet" href="feed-desktop.css"><link rel="stylesheet" href="feed-figma-5867380.css">
 <link rel="stylesheet" href="voice-control.css"><link rel="stylesheet" href="feed-voice.css">
 <link rel="stylesheet" href="feed-card-stack.css">
+<link rel="stylesheet" href="feed-welcome.css">
 </head>
 <body class="home-v3 personal-feed-page"><header class="site-header"><div class="nav-shell"><a class="brand" href="#home" aria-label="领读首页"><img src="assets/brand/lingdu-logo.png" width="125" height="32" alt="领读"></a><nav aria-label="主导航"><a href="#home" aria-current="page">首页</a><a href="portal.html#/reading">共读</a><a href="portal.html#/people">领读人</a><a href="pages/index.html?nav=club#/magazines" data-project-home="magazines">杂志</a><a href="pages/index.html?nav=club#/books" data-project-home="books">读书</a><a href="portal.html#/events">活动</a><a href="portal.html#/membership">会员</a></nav><button class="login" data-open="login">登录</button></div></header>
-<div id="mobile-calendar-slot"></div><main id="home" class="personal-main"><section class="intro"><span class="eyebrow">SELECTED FOR YOU</span><h1>今天，<span class="mobile-title-break"></span>读懂一点新东西。</h1><p class="intro-copy" id="feed-description"></p><div class="personal-tags" id="profile-tags"></div></section><section id="podcasts"><div id="personal-feed"></div></section></main><dialog id="preview"><button class="dialog-close" aria-label="关闭弹窗"><i class="iconfont icon-Close" aria-hidden="true"></i></button><div id="dialog-content"></div></dialog>
+<div id="mobile-calendar-slot"></div><main id="home" class="personal-main"><section class="intro"><span class="eyebrow">SELECTED FOR YOU</span><h1>今天，<span class="mobile-title-break"></span>读懂一点新东西。</h1><p class="intro-copy" id="feed-description"></p><div class="personal-tags" id="profile-tags"></div></section><section class="feed-welcome" id="feed-welcome" aria-labelledby="feed-welcome-title" hidden>
+  <header class="feed-welcome-hero" id="feed-welcome-top">
+    <div class="feed-hero-copy">
+      <p class="feed-welcome-kicker">个人阅读助手</p>
+      <h1 id="feed-welcome-title">每天读一点<br>真正与你有关的内容</h1>
+      <p>从最近的好奇、已有的阅读经验和想交流的问题出发，领读为你挑选少量图书、期刊、文章和播客。读到值得讨论的内容，还能带进读书会。</p>
+      <div class="feed-hero-actions"><a class="button dark" data-feed-welcome-action href="auth.html">登录后开始</a><a class="feed-welcome-jump" href="#first-edition">体验首期信息流 <i class="iconfont icon-Arrow_Down" aria-hidden="true"></i></a></div>
+    </div>
+    <div class="feed-product-stage feed-hero-stage" aria-label="每日阅读界面示例">
+      <div class="feed-phone">
+        <div class="feed-phone-top"><strong>今天的阅读</strong><time>07:30</time></div>
+        <div class="feed-phone-week" aria-label="按日回看"><span>一</span><span>二</span><span>三</span><strong>四</strong><span>五</span><span>六</span><span>日</span></div>
+        <article class="feed-phone-card">
+          <span class="feed-welcome-kicker">今日精选 · 期刊</span>
+          <h3>我们为什么愿意为一种“可能”买单？</h3>
+          <img src="onboarding/assets/finance/yicai-202610.jpg" width="94" height="126" alt="《第一财经》封面">
+          <p>从购买理由读到实际使用，看看一次付费怎样进入日常。</p>
+        </article>
+        <div class="feed-phone-dock">描述想法，调整推荐</div>
+      </div>
+      <aside class="feed-stage-note"><strong>为什么选它？</strong><p>从你关心的具体问题出发，每一条都有推荐理由。</p></aside>
+    </div>
+  </header>
+
+  <nav class="feed-welcome-nav" aria-label="信息流说明">
+    <a href="#first-edition">首期示例</a>
+    <a href="#how">如何开始</a><a href="#today">每日阅读</a><a href="#trust">可信机制</a><a href="#club">读书会</a><a href="#questions">常见问题</a>
+  </nav>
+
+  <section class="feed-welcome-section feed-sample" id="first-edition" aria-labelledby="feed-sample-title">
+    <header class="feed-sample-heading">
+      <p class="feed-welcome-kicker">首期信息流体验</p>
+      <h2 id="feed-sample-title">一天忙完，怎么留一点时间给自己？</h2>
+      <p>选一个最像你现在的问题，看看初始化完成后，领读会为你准备怎样的第一期。</p>
+    </header>
+    <div class="feed-sample-choices" id="feed-sample-choices" role="group" aria-label="选择想先读的问题">
+      <button type="button" data-feed-sample="scrolling" aria-pressed="false" aria-controls="feed-sample-edition">明明有空，却总在刷手机</button>
+      <button type="button" data-feed-sample="unfinished" aria-pressed="false" aria-controls="feed-sample-edition">工作和家里的事，总有一件没做完</button>
+      <button type="button" data-feed-sample="uncertain" aria-pressed="false" aria-controls="feed-sample-edition">好不容易有空，却不知道想做什么</button>
+    </div>
+    <p class="feed-sample-status" id="feed-sample-status" role="status"></p>
+    <section class="feed-sample-edition" id="feed-sample-edition" aria-labelledby="feed-sample-edition-title" hidden>
+      <header class="feed-sample-edition-header">
+        <div><p class="feed-welcome-kicker">第一期 · 示例</p><h3 id="feed-sample-edition-title"></h3></div>
+        <p>20:30 送达 · 3 张卡片 · 约 10 分钟</p>
+      </header>
+      <ol class="feed-sample-cards" id="feed-sample-cards"></ol>
+      <div class="feed-sample-actions"><a class="button dark" data-feed-welcome-action href="auth.html">登录后开始</a><a class="feed-welcome-jump" href="#feed-sample-choices">换一个问题</a></div>
+    </section>
+  </section>
+
+  <section class="feed-welcome-section feed-manifesto feed-welcome-split" aria-labelledby="feed-welcome-personal">
+    <h2 id="feed-welcome-personal">同一个主题，可以从不同的问题读起</h2>
+    <p>以「居住与设计」为例。想改善租房生活的人，可能先读小空间的动线。做设计的人，可能更想了解家具尺寸背后的取舍。领读会据此调整选题、解释角度和推荐理由。</p>
+  </section>
+
+  <section class="feed-welcome-section feed-welcome-split feed-how" id="how" aria-labelledby="feed-welcome-how">
+    <div class="feed-section-copy"><h2 id="feed-welcome-how">怎样开始</h2>
+    <p>从一个你最近想弄明白的问题开始。初始化会保存进度，方便回退或稍后继续。</p><blockquote>最近你有什么问题，想找点东西读一读、把它弄明白？</blockquote></div>
+    <ol class="feed-welcome-grid">
+      <li><h3>聊聊你关心的事</h3><p>选好头像和昵称，再回答固定的语音问题。你可以聊聊近期的兴趣、表达偏好，以及想和谁分享。可选资料授权可以跳过。</p></li>
+      <li><h3>确认阅读清单</h3><p>从精选书刊中挑选阅读来源，也可以搜索添加、删除或替换清单里的内容。</p></li>
+      <li><h3>安排每日阅读</h3><p>选好内容形式、每日份数和送达时间。生成第一期时，可以看到卡片逐步成形。</p></li>
+      <li><h3>边读边调整</h3><p>推荐有偏差时，告诉领读哪些话题想多看一点，哪些想暂时减少。你也可以回看往期内容。</p></li>
+    </ol>
+  </section>
+
+  <section class="feed-welcome-section feed-welcome-split feed-tour" id="today" aria-labelledby="feed-welcome-today">
+    <div class="feed-section-copy">
+      <h2 id="feed-welcome-today">打开每日阅读，会看到什么</h2>
+      <p>当天的推荐综合近期关注、长期兴趣和你设定的阅读量。每张卡会交代读什么、为什么值得读，并提供进入原内容的入口。</p>
+      <div class="feed-tour-switch" role="tablist" aria-label="预览领读界面">
+        <button type="button" role="tab" id="tour-reading-tab" aria-selected="true" aria-controls="tour-reading">今日阅读</button>
+        <button type="button" role="tab" id="tour-setup-tab" aria-selected="false" aria-controls="tour-setup" tabindex="-1">认识你</button>
+      </div>
+    </div>
+    <div class="feed-product-stage">
+      <div class="feed-phone" role="tabpanel" tabindex="0" id="tour-reading" aria-labelledby="tour-reading-tab">
+        <div class="feed-phone-top"><strong>今日阅读</strong><time>07:30</time></div>
+        <article class="feed-phone-card">
+          <span class="feed-welcome-kicker">推荐示例 · 图书</span>
+          <h3>从一件家具重新观察家里的动线</h3>
+          <p>先看人怎样走动、物品怎样取放，再回到书里理解空间设计的取舍。</p>
+        </article>
+        <dl class="feed-phone-details"><div><dt>关联读物</dt><dd>居住与日常设计主题书单</dd></div><div><dt>为什么推荐给你</dt><dd>你关注居住空间，也习惯从具体问题开始读一本书。</dd></div></dl>
+      </div>
+      <div class="feed-phone" role="tabpanel" tabindex="0" id="tour-setup" aria-labelledby="tour-setup-tab" hidden>
+        <div class="feed-phone-top"><strong>认识你</strong><span>第 1 步</span></div>
+        <article class="feed-phone-card"><h3>最近有什么特别想弄明白？</h3><p>从头像、昵称和可选资料开始，再聊聊你的经历、兴趣，以及想和谁分享。</p></article>
+        <dl class="feed-phone-details"><div><dt>资料授权可以跳过</dt><dd>选择自己愿意提供的资料。</dd></div><div><dt>每一步都能回退</dt><dd>进度会保存，可以稍后继续。</dd></div></dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="feed-welcome-section" id="trust" aria-labelledby="feed-welcome-trust">
+    <h2 id="feed-welcome-trust">推荐理由可以变，事实有出处</h2>
+    <p>领读根据你的兴趣调整阅读角度。事实、数据、引文和出处遵循原始资料，证据不足时应保留不确定性。</p>
+    <ol class="feed-welcome-process" aria-label="内容准备流程"><li>确定来源</li><li>查找证据</li><li>组织推荐</li><li>检查内容</li><li>发布</li></ol>
+    <ul class="feed-welcome-grid">
+      <li><h3>能追溯来源</h3><p>关键事实和引文应能对应到可查阅的材料。</p></li>
+      <li><h3>可以纠正推荐</h3><p>你明确说过的偏好优先。发现推荐偏了，可以直接描述想调整的地方。</p></li>
+      <li><h3>由你决定分享</h3><p>个人阅读先留在自己的信息流。你可以挑选单条内容分享，自动分享需要主动开启。</p></li>
+    </ul>
+  </section>
+
+  <section class="feed-welcome-section feed-welcome-split feed-club-share" id="club" aria-labelledby="feed-welcome-club">
+    <div class="feed-product-stage" aria-label="分享至读书会的界面示例"><div class="feed-phone">
+      <div class="feed-phone-top"><strong>龙源读书会</strong><span>共读</span></div>
+      <article class="feed-phone-card"><span class="feed-welcome-kicker">读书会动态</span><h3>读到好的，就带进读书会</h3><p>和读友一起讨论原文、推荐理由，以及读完想继续追问的问题。</p></article>
+      <div class="feed-phone-dock"><i class="iconfont icon-Read" aria-hidden="true"></i> 分享至读书会</div>
+    </div></div>
+    <div class="feed-section-copy"><h2 id="feed-welcome-club">把值得读的内容带进读书会</h2>
+    <p>读完想继续讨论，可以从信息流卡片发起分享。读友能看到原内容和推荐理由，更容易接着聊。有持续分享需求时，可以在每日安排中设置分享方式。</p>
+    <ul class="feed-welcome-grid">
+      <li><h3>手动分享</h3><p>先挑一条你愿意推荐的内容，再把它带进读书会。</p></li>
+      <li><h3>自动分享</h3><p>默认关闭。开启前先确认分享范围和触发条件。</p></li>
+      <li><h3>保留分享时的内容</h3><p>新的推荐和调整用于后续阅读。回看既有内容时，仍能找到当时的阅读记录。</p></li>
+    </ul></div>
+  </section>
+
+  <section class="feed-welcome-section" aria-labelledby="feed-welcome-audience">
+    <h2 id="feed-welcome-audience">谁会用到领读</h2>
+    <ul class="feed-welcome-grid">
+      <li><h3>想养成阅读习惯的人</h3><p>每天留一点时间给值得读的内容，随时按日期回看。</p></li>
+      <li><h3>经常写作或分享的人</h3><p>围绕自己的方向积累书刊、文章和播客素材，减少反复找资料。</p></li>
+      <li><h3>读书会主理人</h3><p>有节奏地整理共读素材，为下一次讨论准备问题和依据。</p></li>
+      <li><h3>参加读书会的读者</h3><p>从领读人的推荐理由入手，选一篇先读，再参与讨论。</p></li>
+    </ul>
+  </section>
+
+  <section class="feed-welcome-section feed-welcome-faq feed-welcome-split" id="questions" aria-labelledby="feed-welcome-questions">
+    <h2 id="feed-welcome-questions">常见问题</h2><div class="feed-faq-list">
+    <details><summary>领读和普通资讯推荐有什么区别？</summary><p>领读会考虑你近期想读什么、习惯怎样理解内容，以及想分享给谁。即使面对同一议题，选题和推荐理由也会有所不同。</p></details>
+    <details><summary>个性化会改变事实吗？</summary><p>个性化用于选择主题、组织解释和举例。原始引文、数据口径和出处仍应保持一致。</p></details>
+    <details><summary>初始化需要一直等吗？</summary><p>前面的配置会保存，可以稍后继续。当前预览会在最后一步展示首张卡片的生成过程，完成后自动进入信息流。</p></details>
+    <details><summary>发现推荐跑偏了，怎么调？</summary><p>在信息流里用「描述想法，调整推荐」告诉领读你的偏好，也可以从「我的」重新设置主题、内容形式和每日节奏。</p></details>
+    <details><summary>内容会自己分享到读书会吗？</summary><p>默认由你发起分享。初始化中的每日安排提供自动分享设置，你可以按需选择。</p></details></div>
+  </section>
+
+  <footer class="feed-welcome-closing">
+    <h2>从你最近想读的一个问题开始</h2>
+    <a class="button dark" data-feed-welcome-action href="auth.html">登录后开始</a>
+  </footer>
+</section>
+<section id="podcasts"><div id="personal-feed"></div></section></main><dialog id="preview"><button class="dialog-close" aria-label="关闭弹窗"><i class="iconfont icon-Close" aria-hidden="true"></i></button><div id="dialog-content"></div></dialog>
 <div class="toast" role="status" aria-live="polite"></div>
 <script src="onboarding/finance-content.js"></script><script src="personal-daily.js"></script><script src="v3-recommendation-component.js"></script><script src="feed-day-navigator.js"></script><script src="book-recommendation-fields.js"></script><script src="feed-card-actions.js"></script><script src="feed-editor-feature.js"></script><script src="club-state.js"></script><script src="account-flow.js"></script><script src="home-issue-data.js"></script><script src="feed-theme-data.js"></script><script src="feed-figma-5867380.js"></script>
-<script src="feed-card-stack.js"></script><script src="personal-feed.js"></script><script src="page-motion.js"></script><script src="shared-navigation.js"></script><script src="personal-navigation.js"></script><script src="mobile-adaptation.js"></script><script src="mobile-navigation.js"></script><script src="cover-ratios.js"></script><script src="navigation-progressive-blur.js"></script><script src="mobile-entry-targets.js"></script><script src="mobile-reading-header.js"></script><script src="voice-control.js"></script><script src="feed-voice.js"></script><script src="feed-scroll-navigation.js"></script></body></html>
+<script src="feed-card-stack.js"></script><script src="feed-welcome-sample.js"></script><script src="personal-feed.js"></script><script src="page-motion.js"></script><script src="shared-navigation.js"></script><script src="personal-navigation.js"></script><script src="mobile-adaptation.js"></script><script src="mobile-navigation.js"></script><script src="cover-ratios.js"></script><script src="navigation-progressive-blur.js"></script><script src="mobile-entry-targets.js"></script><script src="mobile-reading-header.js"></script><script src="voice-control.js"></script><script src="feed-voice.js"></script><script src="feed-scroll-navigation.js"></script></body></html>
