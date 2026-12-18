@@ -1,6 +1,6 @@
 (()=>{
  const base=new URL('.',document.currentScript.src),path=location.pathname,name=path.slice(base.pathname.length)||'index.html',primary=['index.html','feed.html','club.html','me.html'].includes(name);
- const items=[['index.html','新首页','icon-Home'],['feed.html','信息流','icon-All'],['club.html','读书会','icon-Read'],['me.html','我的','icon-user_s']];
+ const items=[['index.html','发现','icon-Home'],['feed.html','信息流','icon-All'],['club.html','读书会','icon-Read'],['me.html','我的','icon-user_s']];
  const links=items.map(([url,label])=>`<a href="${new URL(url,base).href}" ${name===url?'aria-current="page"':''}>${label}</a>`).join('');
  const nav=document.querySelector('.site-header .nav-shell>nav,.club-demo-topbar .nav-island>nav,.club-demo-topbar nav');if(nav)nav.innerHTML=links;
  document.querySelectorAll('a.brand').forEach(a=>a.href=new URL('index.html',base).href);

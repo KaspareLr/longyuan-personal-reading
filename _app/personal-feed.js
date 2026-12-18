@@ -1,6 +1,51 @@
 (async()=>{
- 'use strict';await clubSession.ready;if(!clubSession.profile){location.replace('auth.html');return}let state;try{state=JSON.parse(localStorage.getItem('longyuan-personal-initialize-v1'))?.state}catch{}
- if(!state||!localStorage.getItem('longyuan-personal-ready')){location.replace('onboarding/initialize.html');return}
+ 'use strict';
+ await clubSession.ready;
+ let state;
+ try { state=JSON.parse(localStorage.getItem('longyuan-personal-initialize-v1'))?.state; } catch {}
+ if(!clubSession.profile || !state || !localStorage.getItem('longyuan-personal-ready')){
+  const welcome=document.querySelector('#feed-welcome');
+  document.body.classList.add('feed-welcome-mode');
+  document.querySelector('.intro').hidden=true;
+  document.title='开始使用领读 · 信息流';
+  welcome.hidden=false;
+  window.setupFeedWelcomeSample(welcome);
+  const tour=welcome.querySelector('.feed-tour-switch');
+  const tourTabs=[...tour.querySelectorAll('[role="tab"]')];
+  function selectTour(tab){
+   for(const button of tourTabs){
+    const selected=button===tab;
+    button.setAttribute('aria-selected',String(selected));
+    button.tabIndex=selected?0:-1;
+    document.getElementById(button.getAttribute('aria-controls')).hidden=!selected;
+   }
+  }
+  tour.addEventListener('click',event=>{
+   const tab=event.target.closest('[role="tab"]');
+   if(tab)selectTour(tab);
+  });
+  tour.addEventListener('keydown',event=>{
+   const index=tourTabs.indexOf(event.target);
+   if(index<0||!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
+   event.preventDefault();
+   const next=event.key==='Home'?0:event.key==='End'?tourTabs.length-1:1-index;
+   selectTour(tourTabs[next]);
+   tourTabs[next].focus();
+  });
+  const tabs=document.querySelector('.discovery-tabs');
+  if(tabs){
+   document.body.classList.add('feed-nav-visible');
+   tabs.inert=false;
+   tabs.removeAttribute('aria-hidden');
+  }
+  if(clubSession.profile){
+   welcome.querySelectorAll('[data-feed-welcome-action]').forEach(action=>{
+    action.href='onboarding/initialize.html';
+    action.textContent=state?'继续初始化':'开始初始化';
+   });
+  }
+  return;
+ }
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const tags=[...new Set([...(state.profile?.categories||[]),...(state.profile?.topics||[]),...(state.domains||[])])];document.querySelector('#feed-description').textContent=readingCopy.t('feed.todayDescription',{name:state.profile?.name?state.profile.name+'，':'',time:state.ops?.deliveryTime||'07:30'});const desktopCopy=document.createElement('span');desktopCopy.className='desktop-edition-copy';desktopCopy.textContent='往期阅读按日期保留。';document.querySelector('#feed-description').append(desktopCopy);for(const tag of tags){const n=document.createElement('span');n.textContent=tag;document.querySelector('#profile-tags').append(n)}
  const supported=story=>!!(story.audio&&story.resource?.cover||story.banner||['book','magazine','magazine-article'].includes(story.resource?.kind)&&story.resource?.cover);
