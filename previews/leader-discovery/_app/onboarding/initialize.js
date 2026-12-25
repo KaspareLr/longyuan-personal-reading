@@ -103,22 +103,71 @@ function makeEditionCard(story,i){const card=e('article',null,'edition-card');ca
 function renderAllFeedStyles(stories){setQuestion('样式核对','信息流 · 全样式预览','5 种大卡、9 组三小卡、9 种列表，共 41 个样例。');const note=e('nav',null,'edition-preview-nav');note.setAttribute('aria-label','样式核对导航');[['大卡','preview-leads'],['三小卡','preview-small'],['列表','preview-list']].forEach(([label,id])=>{const a=e('a',label);a.href='#'+id;note.append(a)});const normal=e('a','返回正常信息流');const url=new URL(location.href);url.searchParams.delete('feed');normal.href=url.href;note.append(normal);area.append(note);let index=0;const section=(title,id)=>{const group=e('section',null,'edition-preview-section');group.id=id;group.append(e('h2',title,'edition-preview-section-title'));area.append(group);return group};const add=(parent,story,role,label)=>{const wrap=e('section',null,'edition-preview-example');if(label)wrap.append(e('h3',label,'edition-preview-label'));const host=e('div',null,'edition-preview-card-host'),card=makeEditionCard(story,index++);host.append(card);composeEditionLayout(host,[role]);wrap.append(host);parent.append(wrap)};const leads=section('01 / 大卡 · 五种资源','preview-leads');[[0,'图书'],[2,'整期期刊'],[5,'期刊原文'],[4,'播客'],[3,'独立文章']].forEach(([i,label])=>add(leads,stories[i],0,label));const small=section('02 / 三小卡 · 每组依次为背景大图、上图下字、观点信息','preview-small');[[6,'图书关联 · 文章配图'],[0,'图书关联 · 书封'],[7,'期刊关联 · 文章配图'],[2,'期刊关联 · 刊封'],[1,'期刊原文关联 · 文章配图'],[5,'期刊原文关联 · 原文图'],[8,'播客关联 · 文章配图'],[4,'播客关联 · 方形封面'],[3,'独立文章 · 无关联来源']].forEach(([i,label])=>{const group=e('section',null,'edition-preview-example');group.append(e('h3',label,'edition-preview-label'));const grid=e('div',null,'edition-small-grid');grid.dataset.columns=feedGridVariant(stories[i]);[1,2,3].forEach(role=>{const host=e('div',null,'edition-preview-card-host'),card=makeEditionCard(stories[i],index++);host.append(card);composeEditionLayout(host,[role]);grid.append(card)});group.append(grid);small.append(group)});const list=section('03 / 列表 · 九种内容','preview-list');[[3,'独立文章'],[2,'整期期刊'],[0,'图书'],[4,'播客单集'],[5,'期刊原文'],[7,'期刊衍生文章'],[6,'图书衍生文章'],[8,'播客衍生文章'],[1,'期刊原文衍生文章']].forEach(([i,label])=>add(list,stories[i],4,label));refineProgressiveBlur(small)}
 
 let generatingFeed=false;
+const monthlyMembershipPrice='¥19.00';
+function firstEditionStory(){
+ return financeStories.find(item=>state.ops.formats.includes(item.format))||financeStories[0];
+}
+
 function renderFeed(){
  const next=$('#next');
  $('#back').hidden=false;
  next.disabled=false;
- next.querySelector('span').textContent='生成信息流';
- setQuestion('YOUR FIRST EDITION','生成你的信息流','付款步骤已完成，可以继续整理第一期阅读。');
- next.onclick=generateFirstFeed;
+ if(state.demoPaymentConfirmed){
+  next.querySelector('span').textContent='生成信息流';
+  setQuestion('YOUR FIRST EDITION','生成你的信息流','付款步骤已完成，可以继续整理第一期阅读。');
+  next.onclick=generateFirstFeed;
+  return;
+ }
+
+ setQuestion('SELECTED FOR YOU · 会员支付',[['解锁你的','第一期专属阅读']],'领读从最近的好奇、已有的阅读经验和想交流的问题出发，每天为你挑选少量真正与你有关的图书、期刊、文章和播客。每条推荐都有理由，读到值得讨论的内容，还能带进读书会。');
+ next.hidden=true;
+ $('#action-caption').textContent='';
+
+ const panel=e('div',null,'first-edition-checkout');
+ const benefits=e('section',null,'first-edition-benefits');
+ const inclusions=[
+  '每日一期个性化阅读，约 10 分钟',
+  '生成首期内容，卡片逐步成形',
+  '随时「描述想法，调整推荐」',
+  '往期内容按日期回看',
+  '值得读的，一键带进读书会',
+ ];
+ benefits.innerHTML=`<header><h2>领读会员 · 月卡</h2><span>推荐</span></header>
+  <p class="first-edition-price"><strong>${monthlyMembershipPrice}</strong><span> / 月</span></p>
+  <ul>${inclusions.map(text=>`<li><i class="font_family icon-Check" aria-hidden="true"></i><span>${text}</span></li>`).join('')}</ul>`;
+
+ const order=e('section',null,'first-edition-order');
+ order.setAttribute('aria-label','订单摘要');
+ order.innerHTML=`<dl><div><dt>商品</dt><dd>领读会员 · 月卡 ×1</dd></div>
+  <div><dt>生效时间</dt><dd>支付成功后立即生效</dd></div>
+  <div class="first-edition-total"><dt>应付金额</dt><dd>${monthlyMembershipPrice}</dd></div></dl>`;
+
+ const payment=e('div',null,'first-edition-payment');
+ const scan=e('button','扫码支付','primary-button first-edition-scan');
+ scan.type='button';
+ scan.onclick=openFeedCheckout;
+ payment.append(scan);
+ const mobile=e('div',null,'first-edition-payment-methods');
+ mobile.innerHTML=`<h3>选择付款方式</h3>
+  <button type="button" data-method="微信支付"><i class="font_family icon-Wechat" aria-hidden="true"></i><span>微信支付</span><i class="font_family icon-Arrow_Forward-2" aria-hidden="true"></i></button>
+  <button type="button" data-method="支付宝"><i class="font_family icon-Alipay" aria-hidden="true"></i><span>支付宝</span><i class="font_family icon-Arrow_Forward-2" aria-hidden="true"></i></button>
+  <p class="first-edition-note" role="status"></p>`;
+ mobile.addEventListener('click',event=>{
+  const method=event.target.closest('[data-method]');
+  if(method)mobile.querySelector('[role="status"]').textContent=method.dataset.method+'跳转将在正式支付接入后开放。';
+ });
+ payment.append(mobile);
+ panel.append(benefits,order,payment);
+ area.append(panel);
 }
 
 function openFeedCheckout(){
- if(document.querySelector('.initialize-checkout[open]'))return;
+ if(matchMedia('(max-width:760px)').matches||document.querySelector('.initialize-checkout[open]'))return;
  const dialog=document.createElement('dialog');
  dialog.className='initialize-checkout';
  dialog.setAttribute('aria-labelledby','initialize-checkout-title');
  dialog.innerHTML=`<header><h2 id="initialize-checkout-title">扫码付款</h2><form method="dialog"><button type="submit" data-checkout-close aria-label="关闭付款窗口"><i class="font_family icon-Close" aria-hidden="true"></i></button></form></header>
- <p>领读信息流 · 演示订单</p>
+ <p>领读会员 · 月卡 · ${monthlyMembershipPrice}</p>
  <fieldset aria-label="支付方式"><label><input type="radio" name="provider" value="微信" checked><span>微信支付</span></label><label><input type="radio" name="provider" value="支付宝"><span>支付宝</span></label></fieldset>
  <img src="https://kasparelr.github.io/agentui-shared-images/objects/17/17e9295410354db62acca0d17bb01af04b3184d4d7c04e1167d4a3a49152df18.png" width="180" height="180" alt="演示二维码">
  <p data-checkout-note>微信扫码样式预览，此演示不会扣款。</p>
@@ -176,8 +225,7 @@ async function generateFirstFeed(){
  preview.setAttribute('aria-busy','true');
  const status=e('p','正在整理阅读内容','initialize-generation-status');
  status.setAttribute('role','status');
- const story=financeStories.find(item=>state.ops.formats.includes(item.format))||financeStories[0];
- const card=makeEditionCard(story,0);
+ const card=makeEditionCard(firstEditionStory(),0);
  card.inert=true;
  card.setAttribute('aria-hidden','true');
  card.querySelector('button').disabled=true;
@@ -211,17 +259,16 @@ function finishSetup(){state.step=4;state.setupJob={startedAt:Date.now(),status:
 function closeSetupProgress(dialog){clearInterval(setupTimer);if(window.initializeMotion)window.initializeMotion.closeDialog(dialog);else dialog.close()}
 function showSetupProgress(){let dialog=$('#setup-progress');if(!dialog){dialog=e('dialog',null,'setup-progress-dialog');dialog.id='setup-progress';dialog.setAttribute('aria-labelledby','setup-progress-title');dialog.setAttribute('aria-describedby','setup-progress-description setup-initialization-note');const close=e('button',null,'setup-progress-close');close.type='button';close.setAttribute('aria-label','关闭初始化提示');const x=e('i',null,'font_family icon-Close');x.setAttribute('aria-hidden','true');close.append(x);close.onclick=()=>closeSetupProgress(dialog);const symbol=e('div',null,'setup-progress-symbol');symbol.append(e('i',null,'font_family icon-Check'));symbol.setAttribute('aria-hidden','true');const title=e('h2','正在为你的读书会，整理开篇……');title.id='setup-progress-title';const description=e('p','你关心的话题、选好的读物和运营安排，都记下了。接下来，从这些阅读线索里整理内容与观点。');description.id='setup-progress-description';const status=e('div',null,'setup-initialization-status');const dot=e('span',null,'setup-initialization-dot');dot.setAttribute('aria-hidden','true');const text=e('span');text.id='setup-initialization-status-text';status.append(dot,text);const note=e('p','整理预计需要数分钟至数小时，不必留在这里等待。你可以回到后台查看进展、编辑内容；完成后，系统会自动初始化用户端。这里仅演示流程，不会实际生成内容。','setup-initialization-note');note.id='setup-initialization-note';const done=e('button','我知道了','primary-button setup-progress-action');done.type='button';done.onclick=()=>closeSetupProgress(dialog);dialog.append(close,symbol,title,description,status,note,done);dialog.addEventListener('cancel',event=>{event.preventDefault();closeSetupProgress(dialog)});dialog.addEventListener('close',()=>{clearInterval(setupTimer);$('#question').focus({preventScroll:true})});document.body.append(dialog)}if(!dialog.open)dialog.showModal();window.initializeMotion?.openDialog(dialog);requestAnimationFrame(()=>dialog.querySelector('button').focus({preventScroll:true}));clearInterval(setupTimer);const statuses=['认识你','整理书房','挑选第一期','排好节奏'];let index=0;const update=()=>{dialog.querySelector('#setup-initialization-status-text').textContent=statuses[index];index=(index+1)%statuses.length};update();setupTimer=setInterval(update,2400)}
 
-function advanceSetup(){if(!valid())return;if(state.step===0){if(state.profilePhase===-1){state.profile.avatarMeaning.confirmed=true;record(profileReply());state.profilePhase=2}else if(state.profilePhase===6){record(profileReply());if(showTopicCuriosity)state.profilePhase=4;else completeProfile()}else if(state.profilePhase===2){record(profileReply());state.profilePhase=0}else if(state.profilePhase===0){if(accountStage()==='pending'){state.profilePhase=1;render();return}record(accountStage()==='confirmed'?'用已确认的资料继续。':'先不关联，我自己选几项。');state.profilePhase=3}else if(state.profilePhase===1){record(profileReply());confirmAccount()}else{record(profileReply());if(state.profilePhase===4){if(!state.profile.topics.length)state.profile.topics=state.profile.categories.flatMap(c=>(topicGroups[c]||[c]).slice(0,1));applyProfile();enterReadingShelf()}else{state.profilePhase=state.profilePhase===3?6:state.profilePhase+1}}render();return}if(state.step===1){record('先留下这些阅读来源：'+state.selected.map(t=>t+' '+state.library[t].length).join('、'));state.step=3;state.phase=0;render();return}else if(state.step===3){if(state.demoPaymentConfirmed){state.step=5;render();generateFirstFeed()}else openFeedCheckout();return}else if(state.step===2){if(state.phase===0){record(state.description||state.direction);state.chosen=null;state.batch=0;state.phase=1}else if(state.phase===1){record('选择《'+state.chosen.title+'》作为本次共读读物。');state.phase=2}else if(state.phase===2){record('阅读周期：'+readingLabel()+'；'+state.checkin);state.phase=3}else{record('由'+state.leader.name+'领读。'+state.leader.bio);state.readingStatus='active';finishSetup();return}}render()};
+function advanceSetup(){if(!valid())return;if(state.step===0){if(state.profilePhase===-1){state.profile.avatarMeaning.confirmed=true;record(profileReply());state.profilePhase=2}else if(state.profilePhase===6){record(profileReply());if(showTopicCuriosity)state.profilePhase=4;else completeProfile()}else if(state.profilePhase===2){record(profileReply());state.profilePhase=0}else if(state.profilePhase===0){if(accountStage()==='pending'){state.profilePhase=1;render();return}record(accountStage()==='confirmed'?'用已确认的资料继续。':'先不关联，我自己选几项。');state.profilePhase=3}else if(state.profilePhase===1){record(profileReply());confirmAccount()}else{record(profileReply());if(state.profilePhase===4){if(!state.profile.topics.length)state.profile.topics=state.profile.categories.flatMap(c=>(topicGroups[c]||[c]).slice(0,1));applyProfile();enterReadingShelf()}else{state.profilePhase=state.profilePhase===3?6:state.profilePhase+1}}render();return}if(state.step===1){record('先留下这些阅读来源：'+state.selected.map(t=>t+' '+state.library[t].length).join('、'));state.step=3;state.phase=0;render();return}else if(state.step===3){state.step=5;render();return}else if(state.step===2){if(state.phase===0){record(state.description||state.direction);state.chosen=null;state.batch=0;state.phase=1}else if(state.phase===1){record('选择《'+state.chosen.title+'》作为本次共读读物。');state.phase=2}else if(state.phase===2){record('阅读周期：'+readingLabel()+'；'+state.checkin);state.phase=3}else{record('由'+state.leader.name+'领读。'+state.leader.bio);state.readingStatus='active';finishSetup();return}}render()};
 $('#back').onclick=()=>{if(state.step===0){if(state.profilePhase===2)state.profilePhase=-1;else if(state.profilePhase===6)state.profilePhase=3;else if(state.profilePhase===0)state.profilePhase=2;else if(state.profilePhase===1)state.profilePhase=0;else if(state.profilePhase===3)state.profilePhase=profileAccounts().length?1:0;else if(state.profilePhase===4)state.profilePhase=6;}else if(state.step===1){state.step=0;state.profilePhase=showTopicCuriosity?4:6}else if(state.step===3){state.step=1;state.resourcePhase='review'}else if(state.step===2&&state.phase>0)state.phase--;else if(state.step===2)state.step=3;else if(state.step===4||state.step===5)state.step=3;render()};
 $('#close-supplement').onclick=()=>{$('#describe-direction')?.setAttribute('aria-expanded','false');$('#next').disabled=!valid();const close=()=>{$('#supplement').hidden=true;document.body.classList.remove('composer-open');$('#describe-direction')?.setAttribute('aria-expanded','false');$('#next').disabled=!valid();$('#describe-direction')?.focus({preventScroll:true})};if(window.initializeMotion)window.initializeMotion.collapse($('#supplement'),close);else close()};
 $('#supplement-form').onsubmit=event=>{event.preventDefault();const text=$('#supplement-input').value.trim();if(!text){feedback('留下一点想法吧。最近在意什么，或想一起聊什么，都可以。',true);return}state.description=text;state.directionDraft=text;record(text);state.chosen=null;state.batch=0;state.phase=1;render()};
 $('#supplement-input').oninput=()=>{state.directionDraft=$('#supplement-input').value;$('#send-supplement').disabled=!state.directionDraft.trim();save()};
 $('#supplement-input').onkeydown=event=>{if(event.key==='Enter'&&!event.shiftKey&&!event.isComposing){event.preventDefault();$('#supplement-form').requestSubmit()}};
 const checkoutPreview=feedStylePreview||new URLSearchParams(location.search).get('view')==='paper';
-const resumeCheckout=state.step===5&&!state.demoPaymentConfirmed;
-if(checkoutPreview||resumeCheckout)state.step=3;
+if(checkoutPreview)state.step=5;
 render();
-if(checkoutPreview||resumeCheckout)openFeedCheckout();if(saved?.version===2&&!feedStylePreview){const banner=$('#resume-banner');banner.hidden=false;banner.append(e('span',readingCopy.t('initialize.resume')));const cont=e('button',readingCopy.t('initialize.resumeAction'));cont.onclick=()=>{banner.hidden=true;$('#current-message').scrollIntoView({block:'start'})};const restart=e('button','重新开始');restart.onclick=()=>{state=defaults();state.profileFlowVersion=3;state.accountDraft=null;state.accountBase=null;state.audiences=[];editingId=null;resourceSearch=null;undoBatch=null;undoResource=null;activeShelfType=null;listPages={};banner.hidden=true;render()};const actions=e('div',null,'resume-actions');actions.append(cont,restart);const dismiss=e('button',null,'resume-dismiss');dismiss.type='button';dismiss.setAttribute('aria-label','关闭恢复配置提示');dismiss.append(e('i',null,'font_family icon-Close'));dismiss.onclick=()=>{banner.hidden=true};banner.append(actions,dismiss)}
+if(saved?.version===2&&!feedStylePreview){const banner=$('#resume-banner');banner.hidden=false;banner.append(e('span',readingCopy.t('initialize.resume')));const cont=e('button',readingCopy.t('initialize.resumeAction'));cont.onclick=()=>{banner.hidden=true;$('#current-message').scrollIntoView({block:'start'})};const restart=e('button','重新开始');restart.onclick=()=>{state=defaults();state.profileFlowVersion=3;state.accountDraft=null;state.accountBase=null;state.audiences=[];editingId=null;resourceSearch=null;undoBatch=null;undoResource=null;activeShelfType=null;listPages={};banner.hidden=true;render()};const actions=e('div',null,'resume-actions');actions.append(cont,restart);const dismiss=e('button',null,'resume-dismiss');dismiss.type='button';dismiss.setAttribute('aria-label','关闭恢复配置提示');dismiss.append(e('i',null,'font_family icon-Close'));dismiss.onclick=()=>{banner.hidden=true};banner.append(actions,dismiss)}
 const resumeMedia=matchMedia('(max-width:760px)');function positionResumeBanner(){const banner=$('#resume-banner'),header=$('.setup-progress-header');if(resumeMedia.matches)document.body.append(banner);else header.append(banner)}positionResumeBanner();resumeMedia.addEventListener('change',positionResumeBanner);
 
 })();
