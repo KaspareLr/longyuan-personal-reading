@@ -94,3 +94,59 @@ body.feed-generating #next:disabled { background: #e4e7ed; color: #606266; box-s
   line-height: 1.5;
   margin: 0 0 12px;
 }
+
+.first-edition-checkout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(16px, 3vw, 26px);
+}
+.first-edition-checkout > section {
+  min-width: 0;
+  padding: clamp(18px, 4vw, 28px);
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 2px 8px #13192112;
+}
+.first-edition-benefits { border: 1.5px solid #131921; }
+.first-edition-benefits header { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.first-edition-benefits h2 { margin: 0; font-size: clamp(1.05rem, 3vw, 1.25rem); }
+.first-edition-benefits header span { flex: none; padding: 3px 7px; border-radius: 6px; background: #c63817; color: white; font-size: .75rem; font-weight: 700; }
+.first-edition-price { display: flex; align-items: baseline; gap: 6px; margin: 16px 0; }
+.first-edition-price strong { color: #131921; font-size: clamp(2.1rem, 7vw, 2.8rem); line-height: 1.15; letter-spacing: -.035em; }
+.first-edition-price span { color: #606266; font-size: .9rem; }
+.first-edition-benefits ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.first-edition-benefits li { display: flex; align-items: baseline; gap: 10px; color: #515d6b; font-size: .95rem; line-height: 1.55; }
+.first-edition-benefits li i { flex: none; color: #131921; }
+.first-edition-order dl { margin: 0; display: grid; gap: 12px; }
+.first-edition-order dl > div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.first-edition-order dt { color: #606266; }
+.first-edition-order dd { margin: 0; text-align: right; font-weight: 600; }
+.first-edition-total { padding-top: 12px; border-top: 1px dashed #dde3eb; }
+.first-edition-total dd { font-size: 1.25rem; font-weight: 750; }
+.first-edition-scan { width: 100%; min-height: 48px; }
+.first-edition-payment .first-edition-note { font-size: .82rem; }
+.first-edition-payment-methods { display: none; }
+
+@media (max-width: 760px) {
+  .first-edition-scan { display: none; }
+  .first-edition-payment-methods { display: grid; gap: 8px; }
+  .first-edition-payment-methods h3 { font-size: 1rem; margin: 0 0 4px; }
+  .first-edition-payment-methods button {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr) 20px;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 10px 12px;
+    border: 0;
+    border-radius: 14px;
+    background: #f1f4f8;
+    color: #131921;
+    text-align: left;
+    font: inherit;
+  }
+  .first-edition-payment-methods button:active { background: #e3e9f1; }
+  .first-edition-payment-methods button:focus-visible { outline: 2px solid #304869; outline-offset: 2px; }
+  .first-edition-payment-methods i { font-size: 20px; }
+  .first-edition-payment-methods [role="status"]:empty { display: none; }
+}
